@@ -41,6 +41,8 @@ Entra como administrador temporal:
 ```bash
 sudo mysql
 ```
+⚠️ NOTA: Si el comando anterior arroja el error ERROR 1045 (using password: NO), significa que tu entorno MySQL ya tiene una contraseña configurada y no es una instalación limpia. En ese caso, sáltate el resto de este Paso 2 y utiliza mysql -u root -p para avanzar directamente al Paso 3.
+
 
 Dentro de la consola de MySQL (mysql>), ejecuta estas líneas para asignar la contraseña 123456 al usuario root:
 

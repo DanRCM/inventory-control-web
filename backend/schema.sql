@@ -1,7 +1,7 @@
-CREATE DATABASE inventory_db;
+CREATE DATABASE IF NOT EXISTS inventory_db;
 USE inventory_db;
 
-CREATE TABLE productos (
+CREATE TABLE IF NOT EXISTS productos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     codigo VARCHAR(50) UNIQUE NOT NULL,
     nombre VARCHAR(100) NOT NULL,
@@ -10,14 +10,14 @@ CREATE TABLE productos (
     precio DECIMAL(10,2) NOT NULL
 );
 
-CREATE TABLE transacciones (
+CREATE TABLE IF NOT EXISTS transacciones (
     id INT AUTO_INCREMENT PRIMARY KEY,
     fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
     tipo_movimiento ENUM('INGRESO', 'SALIDA', 'AJUSTE') NOT NULL,
     responsable VARCHAR(100) NOT NULL
 );
 
-CREATE TABLE detalle_transacciones (
+CREATE TABLE IF NOT EXISTS detalle_transacciones (
     id INT AUTO_INCREMENT PRIMARY KEY,
     transaccion_id INT NOT NULL,
     producto_id INT NOT NULL,
