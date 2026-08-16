@@ -3,7 +3,7 @@ class Database {
     private $host = "127.0.0.1";
     private $db_name = "inventory_db";
     private $username = "root";
-    private $password = "tu_password";
+    private $password = "123456";
     public $conn;
 
     public function getConnection() {
