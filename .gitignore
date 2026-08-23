@@ -1,0 +1,23 @@
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.iws
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Project specific
+.artifacts/
+*.log
+
+# Backend
+backend/vendor/
+
+# Frontend
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
