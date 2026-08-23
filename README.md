@@ -1,22 +1,29 @@
-# Sistema de Control de Inventario 📦
+# Sistema de Control de Inventario
 
 Aplicación web transaccional para el control de inventario orientada a micronegocios locales. Este proyecto automatiza el registro de entradas y salidas de mercadería, garantizando la integridad de la información mediante transacciones de base de datos seguras (Cumplimiento ACID).
 
 **Proyecto de Lenguajes de Programación - Avance 1**
 
-## 👥 Integrantes
+## Integrantes
 * Sofía Izaguirre (Frontend / Ventas)
 * Alexander Nieves (Backend / Kardex)
 * Daniel Cortez (Backend / Compras)
 
-## 🛠️ Stack Tecnológico
+## Stack Tecnologico
 * **Backend:** PHP (API RESTful)
 * **Base de Datos:** MySQL (Relacional con soporte ACID)
-* **Frontend:** Dart / Flutter Web (En desarrollo)
+* **Frontend:** Dart / Flutter Web (Gestión de Estado con BLoC)
+
+## Indice
+1. [Guia de Instalacion (WSL)](#guia-de-instalacion-entorno-wsl-ubuntu)
+2. [Levantar el Servidor (Backend)](#levantar-el-servidor-backend)
+3. [Interfaz de Usuario (Frontend)](#interfaz-de-usuario-frontend)
+4. [Documentacion de la API](#documentacion-de-la-api-endpoints)
+5. [Pruebas del Sistema](#pruebas-del-sistema)
 
 ---
 
-## 🚀 Guía de Instalación (Entorno WSL / Ubuntu)
+## Guia de Instalacion (Entorno WSL Ubuntu)
 
 Dado que las distribuciones de WSL vienen limpias por defecto, es necesario instalar el entorno de servidor y base de datos antes de correr el proyecto. Sigue estos pasos al pie de la letra:
 
@@ -28,7 +35,7 @@ sudo apt update
 sudo apt install mysql-server php-cli php-mysql -y
 ```
 
-### 2. Configurar Autenticación de MySQL
+### 2. Configurar Autenticacion de MySQL
 Por defecto, Ubuntu utiliza un socket para MySQL que bloquea el acceso con contraseña normal. Debemos cambiar esto:
 
 Inicia el servicio de MySQL:
@@ -41,7 +48,7 @@ Entra como administrador temporal:
 ```bash
 sudo mysql
 ```
-⚠️ NOTA: Si el comando anterior arroja el error ERROR 1045 (using password: NO), significa que tu entorno MySQL ya tiene una contraseña configurada y no es una instalación limpia. En ese caso, sáltate el resto de este Paso 2 y utiliza mysql -u root -p para avanzar directamente al Paso 3.
+NOTA: Si el comando anterior arroja el error ERROR 1045 (using password: NO), significa que tu entorno MySQL ya tiene una contraseña configurada y no es una instalación limpia. En ese caso, sáltate el resto de este Paso 2 y utiliza mysql -u root -p para avanzar directamente al Paso 3.
 
 
 Dentro de la consola de MySQL (mysql>), ejecuta estas líneas para asignar la contraseña 123456 al usuario root:
@@ -75,31 +82,67 @@ INSERT INTO productos (codigo, nombre, categoria, stock_actual, precio) VALUES (
 EXIT;
 ```
 
-## 💻 Levantar el Servidor (Backend)
+---
 
-### Opción A: Podman (Recomendado para Fedora/Linux)
+## Levantar el Servidor (Backend)
+
+### Opcion A: Podman (Recomendado para Fedora/Linux)
 Si tienes Podman y `podman-compose` instalados:
 ```bash
 podman-compose up -d
 ```
 
-### Opción B: PHP Local (WSL/Ubuntu)
+### Opcion B: PHP Local (WSL/Ubuntu)
 Asegúrate de estar dentro de la carpeta `backend/public`:
 ```bash
 cd backend/public
 php -S localhost:8000 index.php
 ```
 
-## 📝 Documentación de la API (Endpoints)
+---
+
+## Interfaz de Usuario (Frontend)
+
+El frontend está desarrollado en **Flutter Web**, utilizando una arquitectura limpia y el patrón de diseño **BLoC** para la gestión de estados. Ofrece una experiencia fluida y reactiva para el control de inventario.
+
+### 1. Requisitos Previos
+*   [Flutter SDK](https://docs.flutter.dev/get-started/install) (Canal stable).
+*   Un navegador web (Chrome recomendado).
+
+### 2. Configuracion e Instalacion
+Navega hacia la carpeta del frontend:
+```bash
+cd frontend
+```
+
+Instala las dependencias de Dart:
+```bash
+flutter pub get
+```
+
+Genera los archivos necesarios (Modelos y BLoC):
+```bash
+dart run build_runner build -d
+```
+
+### 3. Ejecucion del Proyecto
+Para levantar la aplicación en modo desarrollo (Chrome):
+```bash
+flutter run -d chrome
+```
+
+---
+
+## Documentacion de la API (Endpoints)
 
 Todas las peticiones deben incluir la cabecera `Content-Type: application/json`.
 
-### 1. Gestión de Catálogo (CRUD de Productos)
+### 1. Gestion de Catalogo (CRUD de Productos)
 **GET** `/api/catalogo`
-*   **Descripción:** Retorna la lista completa de productos.
+*   **Descripcion:** Retorna la lista completa de productos.
 
 **POST** `/api/catalogo`
-*   **Descripción:** Crea un nuevo producto.
+*   **Descripcion:** Crea un nuevo producto.
 *   **Request Body:**
     ```json
     {
@@ -112,7 +155,7 @@ Todas las peticiones deben incluir la cabecera `Content-Type: application/json`.
     ```
 
 **PUT** `/api/catalogo`
-*   **Descripción:** Actualiza un producto existente.
+*   **Descripcion:** Actualiza un producto existente.
 *   **Request Body:**
     ```json
     {
@@ -126,7 +169,7 @@ Todas las peticiones deben incluir la cabecera `Content-Type: application/json`.
     ```
 
 **DELETE** `/api/catalogo?id={id}`
-*   **Descripción:** Elimina un producto. Falla si el producto tiene historial en el Kardex.
+*   **Descripcion:** Elimina un producto. Falla si el producto tiene historial en el Kardex.
 
 ### 2. Registrar Venta (Salida)
 **POST** `/api/ventas`
@@ -139,7 +182,7 @@ Todas las peticiones deben incluir la cabecera `Content-Type: application/json`.
       ]
     }
     ```
-*   **Descripción:** Descuenta stock y registra la transacción. Falla si no hay stock suficiente (ACID).
+*   **Descripcion:** Descuenta stock y registra la transacción. Falla si no hay stock suficiente (ACID).
 
 ### 3. Registrar Ingreso (Entrada)
 **POST** `/api/ingresos`
@@ -155,7 +198,7 @@ Todas las peticiones deben incluir la cabecera `Content-Type: application/json`.
 
 ### 4. Consultar Kardex
 **GET** `/api/kardex?producto_id={id}`
-*   **Descripción:** Retorna el historial de movimientos de un producto específico.
+*   **Descripcion:** Retorna el historial de movimientos de un producto específico.
 
 ### 5. Ajuste de Inventario
 **POST** `/api/ajustes`
@@ -167,12 +210,27 @@ Todas las peticiones deben incluir la cabecera `Content-Type: application/json`.
       "responsable": "Administrador"
     }
     ```
-*   **Descripción:** Sobrescribe el stock actual con un valor absoluto y registra el ajuste.
+*   **Descripcion:** Sobrescribe el stock actual con un valor absoluto y registra el ajuste.
 
-## 🧪 Probar el Avance 1
-Con el servidor corriendo, abre una nueva pestaña en tu terminal y ejecuta el siguiente comando curl para simular una petición HTTP POST desde el frontend. Esto descontará stock de la base de datos de manera transaccional:
+---
 
-Prueba 1: Gestión de Catálogo (CRUD)
+## Pruebas del Sistema
+
+Puedes probar el flujo completo del sistema (Frontend + Backend) siguiendo estos pasos:
+
+### Escenario A: Uso de la Interfaz (Frontend)
+1. Asegúrate de que el **Backend** esté corriendo en `http://localhost:8000`.
+2. Ejecuta el **Frontend** con `flutter run -d chrome`.
+3. Desde la UI, puedes:
+   * **Dashboard:** Visualizar alertas de stock bajo y valor total del inventario.
+   * **Catálogo:** Crear, editar o eliminar productos.
+   * **Transacciones:** Registrar una "Entrada" o "Salida" masiva de productos.
+   * **Kardex:** Consultar el historial de movimientos filtrado por producto.
+
+### Escenario B: Pruebas de API (cURL)
+Con el servidor corriendo, abre una nueva pestaña en tu terminal y ejecuta los siguientes comandos para simular peticiones directas:
+
+Prueba 1: Gestion de Catalogo (CRUD)
 ```bash
 # Agregar Producto
 curl -i -X POST http://localhost:8000/api/catalogo \
@@ -188,7 +246,7 @@ curl -i -X PUT http://localhost:8000/api/catalogo \
 curl -i -X DELETE "http://localhost:8000/api/catalogo?id=2"
 ```
 
-Prueba 2: Registro de Ventas (Sofía)
+Prueba 2: Registro de Ventas (Sofia)
 ```bash
 curl -i -X POST http://localhost:8000/api/ventas \
 -H "Content-Type: application/json" \
@@ -198,7 +256,7 @@ curl -i -X POST http://localhost:8000/api/ventas \
 }'
 ```
 
-Prueba 3: Ingreso de Mercadería (Daniel)
+Prueba 3: Ingreso de Mercaderia (Daniel)
 ```bash
 curl -i -X POST http://localhost:8000/api/ingresos \
 -H "Content-Type: application/json" \
