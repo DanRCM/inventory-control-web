@@ -76,27 +76,118 @@ EXIT;
 ```
 
 ## 💻 Levantar el Servidor (Backend)
-Para iniciar la API RESTful, debes levantar el servidor embebido de PHP apuntando a la carpeta public que funciona como nuestro enrutador principal:
 
-Asegúrate de estar dentro de la carpeta backend/public:
+### Opción A: Podman (Recomendado para Fedora/Linux)
+Si tienes Podman y `podman-compose` instalados:
+```bash
+podman-compose up -d
+```
 
+### Opción B: PHP Local (WSL/Ubuntu)
+Asegúrate de estar dentro de la carpeta `backend/public`:
 ```bash
 cd backend/public
+php -S localhost:8000 index.php
 ```
 
-Levanta el servidor en el puerto 8000:
-```bash
-php -S localhost:8000
-```
-(Deja esta terminal abierta para que la API siga respondiendo).
+## 📝 Documentación de la API (Endpoints)
+
+Todas las peticiones deben incluir la cabecera `Content-Type: application/json`.
+
+### 1. Gestión de Catálogo (CRUD de Productos)
+**GET** `/api/catalogo`
+*   **Descripción:** Retorna la lista completa de productos.
+
+**POST** `/api/catalogo`
+*   **Descripción:** Crea un nuevo producto.
+*   **Request Body:**
+    ```json
+    {
+      "codigo": "PRD-002",
+      "nombre": "Mouse Óptico",
+      "categoria": "Periféricos",
+      "stock_actual": 10,
+      "precio": 25.00
+    }
+    ```
+
+**PUT** `/api/catalogo`
+*   **Descripción:** Actualiza un producto existente.
+*   **Request Body:**
+    ```json
+    {
+      "id": 1,
+      "codigo": "PRD-001",
+      "nombre": "Cable de Red Pro",
+      "categoria": "Redes",
+      "stock_actual": 50,
+      "precio": 18.50
+    }
+    ```
+
+**DELETE** `/api/catalogo?id={id}`
+*   **Descripción:** Elimina un producto. Falla si el producto tiene historial en el Kardex.
+
+### 2. Registrar Venta (Salida)
+**POST** `/api/ventas`
+*   **Request Body:**
+    ```json
+    {
+      "responsable": "Nombre del Vendedor",
+      "items": [
+        { "producto_id": 1, "cantidad": 5 }
+      ]
+    }
+    ```
+*   **Descripción:** Descuenta stock y registra la transacción. Falla si no hay stock suficiente (ACID).
+
+### 3. Registrar Ingreso (Entrada)
+**POST** `/api/ingresos`
+*   **Request Body:**
+    ```json
+    {
+      "responsable": "Nombre del Comprador",
+      "items": [
+        { "producto_id": 1, "cantidad": 10 }
+      ]
+    }
+    ```
+
+### 4. Consultar Kardex
+**GET** `/api/kardex?producto_id={id}`
+*   **Descripción:** Retorna el historial de movimientos de un producto específico.
+
+### 5. Ajuste de Inventario
+**POST** `/api/ajustes`
+*   **Request Body:**
+    ```json
+    {
+      "producto_id": 1,
+      "cantidad": 100,
+      "responsable": "Administrador"
+    }
+    ```
+*   **Descripción:** Sobrescribe el stock actual con un valor absoluto y registra el ajuste.
 
 ## 🧪 Probar el Avance 1
 Con el servidor corriendo, abre una nueva pestaña en tu terminal y ejecuta el siguiente comando curl para simular una petición HTTP POST desde el frontend. Esto descontará stock de la base de datos de manera transaccional:
 
-Prueba 1: Catálogo de Productos (Sofía)
+Prueba 1: Gestión de Catálogo (CRUD)
 ```bash
-curl -i -X GET http://localhost:8000/api/catalogo
+# Agregar Producto
+curl -i -X POST http://localhost:8000/api/catalogo \
+-H "Content-Type: application/json" \
+-d '{"codigo": "PRD-X", "nombre": "Nuevo Producto", "categoria": "Test", "precio": 9.99, "stock_actual": 0}'
+
+# Editar Producto (ID 1)
+curl -i -X PUT http://localhost:8000/api/catalogo \
+-H "Content-Type: application/json" \
+-d '{"id": 1, "codigo": "PRD-001", "nombre": "Producto Editado", "categoria": "Redes", "precio": 19.99, "stock_actual": 50}'
+
+# Eliminar Producto (ID 2)
+curl -i -X DELETE "http://localhost:8000/api/catalogo?id=2"
 ```
+
 Prueba 2: Registro de Ventas (Sofía)
 ```bash
 curl -i -X POST http://localhost:8000/api/ventas \
