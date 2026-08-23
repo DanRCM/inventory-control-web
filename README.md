@@ -2,17 +2,29 @@
 
 Aplicación web transaccional para el control de inventario orientada a micronegocios locales. Este proyecto automatiza el registro de entradas y salidas de mercadería, garantizando la integridad de la información mediante transacciones de base de datos seguras (Cumplimiento ACID).
 
-**Proyecto de Lenguajes de Programación - Avance 1**
+**Proyecto de Lenguajes de Programación**
 
-## Integrantes
-* Sofía Izaguirre (Frontend / Ventas)
-* Alexander Nieves (Backend / Kardex)
-* Daniel Cortez (Backend / Compras)
+## Equipo de Desarrollo y Roles
+
+* **Sofía Izaguirre (Frontend / Ventas y Catálogo)**
+  * **Backend (Catálogo):** Desarrollo del CRUD completo de productos.
+  * **Backend (Ventas):** Implementación del controlador y modelo de ventas.
+  * **Consistencia de Datos:** Programación de transacciones ACID en la base de datos para asegurar el descuento exacto de stock y prevenir saldos negativos.
+
+* **Daniel Cortez (Backend / Compras e Ingresos)**
+  * **Base de Datos:** Configuración inicial del repositorio, conexión PDO y manejo de errores de tablas.
+  * **Backend (Ingresos):** Desarrollo de la lógica para el registro de ingresos de nueva mercadería.
+  * **API Rest:** Implementación del endpoint `/api/ingresos` para sumar stock al inventario de forma segura.
+
+* **Alexander Nieves (Backend / Kardex y Dashboard)**
+  * **Frontend:** Estructuración de la aplicación y enrutamiento principal (Dashboard, Catálogo, Transacciones y Kardex) mediante `GoRouter`.
+  * **Backend (Kardex):** Creación del sistema de rastreo de historial de movimientos.
+  * **Backend (Ajustes & Dashboard):** Lógica para la aplicación de ajustes manuales y actividad reciente.
 
 ## Stack Tecnologico
 * **Backend:** PHP (API RESTful)
 * **Base de Datos:** MySQL (Relacional con soporte ACID)
-* **Frontend:** Dart / Flutter Web (Gestión de Estado con BLoC)
+* **Frontend:** Dart / Flutter Web / GoRouter (manejo de estado y rutas).
 
 ## Indice
 1. [Guia de Instalacion (WSL)](#guia-de-instalacion-entorno-wsl-ubuntu)
