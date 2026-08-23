@@ -1,7 +1,7 @@
 <?php
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
-header("Access-Control-Allow-Methods: POST, GET, OPTIONS");
+header("Access-Control-Allow-Methods: POST, GET, PUT, DELETE, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With");
 
 include_once '../config/database.php';
@@ -28,6 +28,40 @@ switch ($uri) {
         if ($method == 'GET') {
             $productos = $inventario->getCatalogo();
             Response::send(200, "success", "Catálogo recuperado", $productos);
+        } elseif ($method == 'POST') {
+            if(!empty($data['codigo']) && !empty($data['nombre']) && isset($data['precio'])) {
+                try {
+                    $id = $inventario->crearProducto($data);
+                    Response::send(201, "success", "Producto creado correctamente.", ["id" => $id]);
+                } catch (Exception $e) {
+                    Response::send(400, "error", $e->getMessage());
+                }
+            } else {
+                Response::send(400, "error", "Faltan campos obligatorios (codigo, nombre, precio).");
+            }
+        } elseif ($method == 'PUT') {
+            if(!empty($data['id']) && !empty($data['codigo']) && !empty($data['nombre'])) {
+                try {
+                    $inventario->actualizarProducto($data['id'], $data);
+                    Response::send(200, "success", "Producto actualizado correctamente.");
+                } catch (Exception $e) {
+                    Response::send(400, "error", $e->getMessage());
+                }
+            } else {
+                Response::send(400, "error", "Faltan datos para actualizar el producto (id, codigo, nombre).");
+            }
+        } elseif ($method == 'DELETE') {
+            $id = $_GET['id'] ?? $data['id'] ?? null;
+            if($id) {
+                try {
+                    $inventario->eliminarProducto($id);
+                    Response::send(200, "success", "Producto eliminado correctamente.");
+                } catch (Exception $e) {
+                    Response::send(400, "error", $e->getMessage());
+                }
+            } else {
+                Response::send(400, "error", "Se requiere el ID del producto para eliminar.");
+            }
         }
         break;
 
@@ -90,6 +124,13 @@ switch ($uri) {
             } else {
                 Response::send(400, "error", "Faltan datos para el ajuste.");
             }
+        }
+        break;
+
+    case '/api/dashboard/actividad':
+        if ($method == 'GET') {
+            $movimientos = $inventario->getUltimosMovimientos(10);
+            Response::send(200, "success", "Últimos movimientos recuperados", $movimientos);
         }
         break;
 
