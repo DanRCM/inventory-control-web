@@ -1,0 +1,19 @@
+FROM php:8.2-cli
+
+# Instalar extensiones necesarias para MySQL
+RUN docker-php-ext-install pdo pdo_mysql
+
+# Directorio base
+WORKDIR /var/www/html
+
+# Copiar archivos del backend
+COPY . .
+
+# Cambiamos al directorio public para que los includes (../) funcionen correctamente
+WORKDIR /var/www/html/public
+
+# Exponer el puerto
+EXPOSE 8000
+
+# Usamos index.php como router script
+CMD ["php", "-S", "0.0.0.0:8000", "index.php"]

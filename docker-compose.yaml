@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  db:
+    image: docker.io/library/mysql:8.0
+    container_name: inventory_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: inventory_db
+      MYSQL_ROOT_PASSWORD: 123456
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./backend/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:Z
+      - ./backend/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:Z
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Containerfile
+    container_name: inventory_backend
+    restart: always
+    # Usamos network_mode: host para que el "127.0.0.1" hardcodeado en PHP
+    # pueda encontrar el puerto de MySQL mapeado en el host.
+    network_mode: host
+    depends_on:
+      - db
