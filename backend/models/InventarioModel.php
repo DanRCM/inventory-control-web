@@ -147,5 +147,74 @@ class InventarioModel {
             throw $e;
         }
     }
+
+    // --- CRUD DE PRODUCTOS ---
+
+    public function crearProducto($data) {
+        $query = "INSERT INTO productos (codigo, nombre, categoria, stock_actual, precio)
+                  VALUES (:codigo, :nombre, :categoria, :stock_actual, :precio)";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(":codigo", $data['codigo']);
+        $stmt->bindParam(":nombre", $data['nombre']);
+        $stmt->bindParam(":categoria", $data['categoria']);
+        $stmt->bindParam(":stock_actual", $data['stock_actual']);
+        $stmt->bindParam(":precio", $data['precio']);
+
+        if ($stmt->execute()) {
+            return $this->conn->lastInsertId();
+        }
+        return false;
+    }
+
+    public function actualizarProducto($id, $data) {
+        $query = "UPDATE productos SET
+                  codigo = :codigo,
+                  nombre = :nombre,
+                  categoria = :categoria,
+                  stock_actual = :stock_actual,
+                  precio = :precio
+                  WHERE id = :id";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(":codigo", $data['codigo']);
+        $stmt->bindParam(":nombre", $data['nombre']);
+        $stmt->bindParam(":categoria", $data['categoria']);
+        $stmt->bindParam(":stock_actual", $data['stock_actual']);
+        $stmt->bindParam(":precio", $data['precio']);
+        $stmt->bindParam(":id", $id);
+
+        return $stmt->execute();
+    }
+
+    public function eliminarProducto($id) {
+        // Primero verificar si tiene transacciones asociadas
+        $queryCheck = "SELECT COUNT(*) as total FROM detalle_transacciones WHERE producto_id = :id";
+        $stmtCheck = $this->conn->prepare($queryCheck);
+        $stmtCheck->bindParam(":id", $id);
+        $stmtCheck->execute();
+        $res = $stmtCheck->fetch(PDO::FETCH_ASSOC);
+
+        if ($res['total'] > 0) {
+            throw new Exception("No se puede eliminar un producto que ya tiene historial de transacciones.");
+        }
+
+        $query = "DELETE FROM productos WHERE id = :id";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(":id", $id);
+        return $stmt->execute();
+    }
+
+    public function getUltimosMovimientos($limit = 10) {
+        $query = "SELECT t.fecha, t.tipo_movimiento, t.responsable, dt.cantidad, p.nombre as producto_nombre
+                  FROM transacciones t
+                  JOIN detalle_transacciones dt ON t.id = dt.transaccion_id
+                  JOIN productos p ON dt.producto_id = p.id
+                  ORDER BY t.fecha DESC
+                  LIMIT :limit";
+        $stmt = $this->conn->prepare($query);
+        // Usar bindValue para el LIMIT
+        $stmt->bindValue(":limit", (int)$limit, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
 ?>
