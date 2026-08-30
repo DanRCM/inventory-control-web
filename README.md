@@ -30,8 +30,9 @@ Aplicación web transaccional para el control de inventario orientada a microneg
 1. [Guia de Instalacion (WSL)](#guia-de-instalacion-entorno-wsl-ubuntu)
 2. [Levantar el Servidor (Backend)](#levantar-el-servidor-backend)
 3. [Interfaz de Usuario (Frontend)](#interfaz-de-usuario-frontend)
-4. [Documentacion de la API](#documentacion-de-la-api-endpoints)
-5. [Pruebas del Sistema](#pruebas-del-sistema)
+4. [Arquitectura Frontend](#arquitectura-frontend)
+5. [Documentacion de la API](#documentacion-de-la-api-endpoints)
+6. [Pruebas del Sistema](#pruebas-del-sistema)
 
 ---
 
@@ -142,6 +143,29 @@ Para levantar la aplicación en modo desarrollo (Chrome):
 ```bash
 flutter run -d chrome
 ```
+
+---
+
+## Arquitectura Frontend
+
+La aplicación utiliza **Clean Architecture** organizada por **Features** y el patrón **MVVM (Model-View-ViewModel)** mediante el uso de **BLoC (Business Logic Component)**. Esta estructura es el estándar en la industria para proyectos escalables y fáciles de mantener.
+
+### Por qué esta arquitectura?
+1.  **Separación de Responsabilidades:** La lógica de negocio está totalmente aislada de la interfaz de usuario.
+2.  **Escalabilidad por Características:** Cada módulo (Catálogo, Dashboard, etc.) es independiente, permitiendo que varios desarrolladores trabajen en áreas distintas sin conflictos.
+3.  **Testeabilidad:** Al tener interfaces (Repisitorios) y lógica pura (Dominio), es mucho más sencillo realizar pruebas unitarias.
+
+### Estructura de Carpetas
+
+*   `app/`: Configuración global de la aplicación, como el enrutador (`GoRouter`) y el punto de entrada principal.
+*   `core/`: Elementos compartidos por toda la app (cliente de red, temas visuales, utilidades comunes).
+*   `features/`: El núcleo del negocio, dividido por módulos:
+    *   `domain/`: La capa más interna. Contiene **Entidades** (objetos de negocio puros). No depende de nada externo.
+    *   `data/`: Contiene los **Repositorios** concretos (lógica de acceso a datos) y los **Modelos** (para mapear datos de la API).
+    *   `presentation/`: Capa de usuario.
+        *   `blocs/`: Gestión de estados y lógica de vista.
+        *   `views/`: Pantallas completas de la aplicación.
+        *   `widgets/`: Componentes visuales específicos del módulo.
 
 ---
 
