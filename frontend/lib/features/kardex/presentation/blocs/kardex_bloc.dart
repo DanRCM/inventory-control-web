@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../domain/repositories/kardex_repository.dart';
+import '../../data/kardex_repository.dart';
 import 'kardex_event.dart';
 import 'kardex_state.dart';
 

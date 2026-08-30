@@ -55,13 +55,6 @@ class DashboardStateMapper extends ClassMapperBase<DashboardState> {
       v.recentActivities;
   static const Field<DashboardState, List<RecentActivity>> _f$recentActivities =
       Field('recentActivities', _$recentActivities, opt: true, def: const []);
-  static List<double> _$weeklyTrends(DashboardState v) => v.weeklyTrends;
-  static const Field<DashboardState, List<double>> _f$weeklyTrends = Field(
-    'weeklyTrends',
-    _$weeklyTrends,
-    opt: true,
-    def: const [],
-  );
 
   @override
   final MappableFields<DashboardState> fields = const {
@@ -70,7 +63,6 @@ class DashboardStateMapper extends ClassMapperBase<DashboardState> {
     #lowStockAlerts: _f$lowStockAlerts,
     #totalValue: _f$totalValue,
     #recentActivities: _f$recentActivities,
-    #weeklyTrends: _f$weeklyTrends,
   };
 
   static DashboardState _instantiate(DecodingData data) {
@@ -80,7 +72,6 @@ class DashboardStateMapper extends ClassMapperBase<DashboardState> {
       lowStockAlerts: data.dec(_f$lowStockAlerts),
       totalValue: data.dec(_f$totalValue),
       recentActivities: data.dec(_f$recentActivities),
-      weeklyTrends: data.dec(_f$weeklyTrends),
     );
   }
 
@@ -152,14 +143,12 @@ abstract class DashboardStateCopyWith<$R, $In extends DashboardState, $Out>
     RecentActivityCopyWith<$R, RecentActivity, RecentActivity>
   >
   get recentActivities;
-  ListCopyWith<$R, double, ObjectCopyWith<$R, double, double>> get weeklyTrends;
   $R call({
     bool? isLoading,
     int? totalItems,
     int? lowStockAlerts,
     double? totalValue,
     List<RecentActivity>? recentActivities,
-    List<double>? weeklyTrends,
   });
   DashboardStateCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
@@ -186,20 +175,12 @@ class _DashboardStateCopyWithImpl<$R, $Out>
     (v) => call(recentActivities: v),
   );
   @override
-  ListCopyWith<$R, double, ObjectCopyWith<$R, double, double>>
-  get weeklyTrends => ListCopyWith(
-    $value.weeklyTrends,
-    (v, t) => ObjectCopyWith(v, $identity, t),
-    (v) => call(weeklyTrends: v),
-  );
-  @override
   $R call({
     bool? isLoading,
     int? totalItems,
     int? lowStockAlerts,
     double? totalValue,
     List<RecentActivity>? recentActivities,
-    List<double>? weeklyTrends,
   }) => $apply(
     FieldCopyWithData({
       if (isLoading != null) #isLoading: isLoading,
@@ -207,7 +188,6 @@ class _DashboardStateCopyWithImpl<$R, $Out>
       if (lowStockAlerts != null) #lowStockAlerts: lowStockAlerts,
       if (totalValue != null) #totalValue: totalValue,
       if (recentActivities != null) #recentActivities: recentActivities,
-      if (weeklyTrends != null) #weeklyTrends: weeklyTrends,
     }),
   );
   @override
@@ -217,7 +197,6 @@ class _DashboardStateCopyWithImpl<$R, $Out>
     lowStockAlerts: data.get(#lowStockAlerts, or: $value.lowStockAlerts),
     totalValue: data.get(#totalValue, or: $value.totalValue),
     recentActivities: data.get(#recentActivities, or: $value.recentActivities),
-    weeklyTrends: data.get(#weeklyTrends, or: $value.weeklyTrends),
   );
 
   @override

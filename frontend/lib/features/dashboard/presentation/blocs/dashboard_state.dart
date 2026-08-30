@@ -12,7 +12,6 @@ class DashboardState with DashboardStateMappable {
     this.lowStockAlerts = 0,
     this.totalValue = 0.0,
     this.recentActivities = const [],
-    this.weeklyTrends = const [],
   });
 
   final bool isLoading;
@@ -20,5 +19,4 @@ class DashboardState with DashboardStateMappable {
   final int lowStockAlerts;
   final double totalValue;
   final List<RecentActivity> recentActivities;
-  final List<double> weeklyTrends;
 }

@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../data/transactions_repository.dart';
 import '../../domain/entities/transaction.dart';
 import '../../domain/entities/transaction_form_item.dart';
-import '../../domain/repositories/transactions_repository.dart';
 import 'transactions_event.dart';
 import 'transactions_state.dart';
 

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../catalog/presentation/blocs/blocs.dart';
-import '../../domain/repositories/dashboard_repository.dart';
+import '../../data/dashboard_repository.dart';
 import 'blocs.dart';
 
 class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
@@ -15,12 +15,11 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
     : super(const DashboardState()) {
     on<LoadDashboardData>(_onLoadDashboardData);
 
-    // Escuchar cambios en el catálogo para actualizar el dashboard automáticamente
-    _catalogSubscription = _catalogBloc.stream.listen((catalogState) {
-      if (!catalogState.isLoading) {
-        add(LoadDashboardData());
-      }
-    });
+    // Escuchar cambios en la lista de productos real para actualizar el dashboard
+    _catalogSubscription = _catalogBloc.stream
+        .map((state) => state.products)
+        .distinct()
+        .listen((_) => add(LoadDashboardData()));
   }
 
   Future<void> _onLoadDashboardData(
@@ -40,9 +39,6 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
     try {
       final recentActivities = await _dashboardRepository.getRecentActivity();
 
-      // Simular tendencias semanales basadas en los datos si no hay un endpoint específico
-      final weeklyTrends = [0.4, 0.6, 0.8, 0.5, 0.9, 0.3, 0.2];
-
       emit(
         state.copyWith(
           isLoading: false,
@@ -50,7 +46,6 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           lowStockAlerts: lowStockAlerts,
           totalValue: totalValue,
           recentActivities: recentActivities,
-          weeklyTrends: weeklyTrends,
         ),
       );
     } catch (e) {
