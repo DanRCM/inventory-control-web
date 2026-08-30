@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:inventory_pro/features/catalog/domain/entities/product.dart';
 import 'package:inventory_pro/features/screens.dart';
@@ -49,14 +48,6 @@ final appRouter = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(path: '/kardex', builder: (_, _) => const KardexScreen()),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/settings',
-              builder: (_, _) => const Center(child: Text('Configuración')),
-            ),
           ],
         ),
       ],
