@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:inventory_pro/features/transactions/data/repositories_impl/transactions_repository_impl.dart';
 
+import '../../data/transactions_repository.dart';
 import '../blocs/blocs.dart';
 import '../widgets/transaction_form.dart';
 
@@ -12,7 +12,7 @@ class TransactionsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
-          TransactionsBloc(context.read<TransactionsRepositoryImpl>()),
+          TransactionsBloc(context.read<TransactionsRepository>()),
       child: BlocBuilder<TransactionsBloc, TransactionsState>(
         builder: (context, state) {
           return SingleChildScrollView(
@@ -20,27 +20,19 @@ class TransactionsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: .spaceBetween,
+                Column(
+                  crossAxisAlignment: .start,
                   children: [
-                    Column(
-                      crossAxisAlignment: .start,
-                      children: [
-                        Text(
-                          'Nueva Transacción',
-                          style: Theme.of(context).textTheme.headlineMedium,
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Registrar entrada o salida de mercancía del inventario.',
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onSurfaceVariant,
-                              ),
-                        ),
-                      ],
+                    Text(
+                      'Nueva Transacción',
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Registrar entrada o salida de mercancía del inventario.',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ],
                 ),

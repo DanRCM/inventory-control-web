@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:inventory_pro/core/themes/kinetic_ledger_theme.dart';
 import 'package:inventory_pro/features/catalog/presentation/blocs/blocs.dart';
-import 'package:inventory_pro/features/dashboard/data/repositories_impl/dashboard_repository_impl.dart';
 
+import '../../data/dashboard_repository.dart';
 import '../blocs/blocs.dart';
 import '../widgets/metric_card.dart';
 import '../widgets/recent_activity_list.dart';
@@ -17,7 +17,7 @@ class DashboardScreen extends StatelessWidget {
     return BlocProvider(
       create: (context) => DashboardBloc(
         context.read<CatalogBloc>(),
-        context.read<DashboardRepositoryImpl>(),
+        context.read<DashboardRepository>(),
       )..add(LoadDashboardData()),
       child: BlocBuilder<DashboardBloc, DashboardState>(
         builder: (context, state) {
@@ -31,33 +31,56 @@ class DashboardScreen extends StatelessWidget {
                 Row(
                   spacing: 16.0,
                   children: [
-                    MetricCard(
-                      label: 'Valor Total del Stock',
-                      value: '\$${state.totalValue.toStringAsFixed(2)}',
-                      icon: Icons.account_balance_wallet_outlined,
+                    Expanded(
+                      child: MetricCard(
+                        label: 'Valor Total del Stock',
+                        value: '\$${state.totalValue.toStringAsFixed(2)}',
+                        icon: Icons.account_balance_wallet_outlined,
+                      ),
                     ),
-                    MetricCard(
-                      label: 'Stock Crítico',
-                      value: state.lowStockAlerts.toString(),
-                      icon: Icons.warning_amber_rounded,
-                      iconColor: const Color(0xFFF43F5E),
-                      valueColor: const Color(0xFFF43F5E),
+                    Expanded(
+                      child: MetricCard(
+                        label: 'Stock Crítico',
+                        value: state.lowStockAlerts.toString(),
+                        icon: Icons.warning_amber_rounded,
+                        iconColor: const Color(0xFFF43F5E),
+                        valueColor: const Color(0xFFF43F5E),
+                      ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 24),
-                Row(
-                  crossAxisAlignment: .start,
-                  spacing: 24.0,
-                  children: [
-                    const Expanded(flex: 1, child: AttentionRequiredPanel()),
-                    Expanded(
-                      flex: 2,
-                      child: RecentActivityList(
-                        activities: state.recentActivities,
-                      ),
-                    ),
-                  ],
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    if (constraints.maxWidth < 800) {
+                      return Column(
+                        crossAxisAlignment: .start,
+                        spacing: 24.0,
+                        children: [
+                          const AttentionRequiredPanel(),
+                          RecentActivityList(
+                            activities: state.recentActivities,
+                          ),
+                        ],
+                      );
+                    }
+                    return Row(
+                      crossAxisAlignment: .start,
+                      spacing: 24.0,
+                      children: [
+                        const Expanded(
+                          flex: 1,
+                          child: AttentionRequiredPanel(),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: RecentActivityList(
+                            activities: state.recentActivities,
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ],
             ),
@@ -84,12 +107,16 @@ class AttentionRequiredPanel extends StatelessWidget {
           spacing: 8.0,
           children: [
             const Icon(Icons.error_outline, color: Color(0xFFF43F5E), size: 20),
-            Text(
-              'Atención Requerida',
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+            Expanded(
+              child: Text(
+                'Atención Requerida',
+                overflow: .ellipsis,
+                maxLines: 1,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
               ),
             ),
           ],
@@ -198,11 +225,15 @@ class DashboardHeader extends StatelessWidget {
             children: [
               Text(
                 'Dashboard de Operaciones',
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
               const SizedBox(height: 4),
               Text(
                 'Resumen del estado del inventario y actividades recientes',
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),

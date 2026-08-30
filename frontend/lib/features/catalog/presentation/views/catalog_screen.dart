@@ -51,36 +51,43 @@ class CatalogHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Catálogo de Productos',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              'Administra y gestiona tu ecosistema de inventario',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
+    return SizedBox(
+      width: .infinity,
+      child: Wrap(
+        alignment: .spaceBetween,
+        runAlignment: .spaceBetween,
+        crossAxisAlignment: .center,
+        spacing: 16,
+        runSpacing: 16,
+        children: [
+          Column(
+            crossAxisAlignment: .start,
+            spacing: 4.0,
+            children: [
+              Text(
+                'Catálogo de Productos',
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
-            ),
-          ],
-        ),
-        ElevatedButton(
-          onPressed: () => context.go('/catalog/new'),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Theme.of(context).colorScheme.primary,
-            foregroundColor: Theme.of(context).colorScheme.onPrimary,
-            padding: const .symmetric(horizontal: 20, vertical: 16),
-            shape: RoundedRectangleBorder(borderRadius: .circular(4)),
+              Text(
+                'Administra y gestiona tu ecosistema de inventario',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
           ),
-          child: const Text('AÑADIR PRODUCTO'),
-        ),
-      ],
+          ElevatedButton(
+            onPressed: () => context.go('/catalog/new'),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              foregroundColor: Theme.of(context).colorScheme.onPrimary,
+              padding: const .symmetric(horizontal: 20, vertical: 16),
+              shape: RoundedRectangleBorder(borderRadius: .circular(4)),
+            ),
+            child: const Text('AÑADIR PRODUCTO'),
+          ),
+        ],
+      ),
     );
   }
 }

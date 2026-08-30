@@ -77,36 +77,33 @@ class KardexFilters extends StatelessWidget {
         border: .all(color: Theme.of(context).colorScheme.outline),
         borderRadius: .circular(8),
       ),
-      child: Row(
+      child: Wrap(
         spacing: 16.0,
+        runSpacing: 16.0,
         children: [
-          Expanded(
-            child: DropdownMenu<int>(
-              expandedInsets: .zero,
-              initialSelection: kardexState.selectedProductId,
-              onSelected: (value) => kardexBloc.add(FilterByProduct(value)),
-              dropdownMenuEntries: catalogState.products.map((p) {
-                return DropdownMenuEntry(
-                  value: p.id,
-                  label: '${p.code} - ${p.name}',
-                );
-              }).toList(),
-              label: const Text('Producto'),
-              hintText: 'Seleccionar producto',
-            ),
+          DropdownMenu<int>(
+            expandedInsets: .zero,
+            initialSelection: kardexState.selectedProductId,
+            onSelected: (value) => kardexBloc.add(FilterByProduct(value)),
+            dropdownMenuEntries: catalogState.products.map((p) {
+              return DropdownMenuEntry(
+                value: p.id,
+                label: '${p.code} - ${p.name}',
+              );
+            }).toList(),
+            label: const Text('Producto'),
+            hintText: 'Seleccionar producto',
           ),
-          Expanded(
-            child: DropdownMenu<String>(
-              expandedInsets: .zero,
-              initialSelection: kardexState.selectedType,
-              onSelected: (value) => kardexBloc.add(FilterByType(value)),
-              dropdownMenuEntries: const [
-                DropdownMenuEntry(value: 'all', label: 'Todos los movimientos'),
-                DropdownMenuEntry(value: 'in', label: 'Entradas (IN)'),
-                DropdownMenuEntry(value: 'out', label: 'Salidas (OUT)'),
-              ],
-              label: const Text('Tipo de Movimiento'),
-            ),
+          DropdownMenu<String>(
+            expandedInsets: .zero,
+            initialSelection: kardexState.selectedType,
+            onSelected: (value) => kardexBloc.add(FilterByType(value)),
+            dropdownMenuEntries: const [
+              DropdownMenuEntry(value: 'all', label: 'Todos los movimientos'),
+              DropdownMenuEntry(value: 'in', label: 'Entradas (IN)'),
+              DropdownMenuEntry(value: 'out', label: 'Salidas (OUT)'),
+            ],
+            label: const Text('Tipo de Movimiento'),
           ),
         ],
       ),
