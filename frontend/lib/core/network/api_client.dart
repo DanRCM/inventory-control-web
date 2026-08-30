@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 
 class ApiClient {
   late final Dio _dio;
@@ -13,7 +14,25 @@ class ApiClient {
     );
 
     _dio.interceptors.add(
-      LogInterceptor(requestBody: true, responseBody: true),
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          if (kDebugMode) {
+            debugPrint('API CALL: [${options.method}] ${options.uri}');
+          }
+          return handler.next(options);
+        },
+        onResponse: (response, handler) {
+          return handler.next(response);
+        },
+        onError: (DioException e, handler) {
+          if (kDebugMode) {
+            debugPrint(
+              '❌ API ERROR: [${e.requestOptions.method}] ${e.requestOptions.uri} -> ${e.message}',
+            );
+          }
+          return handler.next(e);
+        },
+      ),
     );
   }
 
