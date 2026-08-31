@@ -91,7 +91,7 @@ mysql -u root -p
 ```
 ```bash
 USE inventory_db;
-INSERT INTO productos (codigo, nombre, categoria, stock_actual, precio) VALUES ('PRD-001', 'Cable de Red 10m', 'Componentes', 50, 15.50);
+INSERT INTO productos (codigo, nombre, categoria, stock_actual, precio, ubicacion) VALUES ('PRD-001', 'Cable de Red 10m', 'Componentes', 50, 15.50, 'SEDE GUAYAQUIL');
 EXIT;
 ```
 
@@ -191,6 +191,7 @@ Todas las peticiones deben incluir la cabecera `Content-Type: application/json`.
       "codigo": "PRD-002",
       "nombre": "Mouse Óptico",
       "categoria": "Periféricos",
+      "ubicacion": "Pasillo 3 - Estante B",
       "stock_actual": 10,
       "precio": 25.00
     }
@@ -205,6 +206,7 @@ Todas las peticiones deben incluir la cabecera `Content-Type: application/json`.
       "codigo": "PRD-001",
       "nombre": "Cable de Red Pro",
       "categoria": "Redes",
+      "ubicacion": "SEDE GUAYAQUIL",
       "stock_actual": 50,
       "precio": 18.50
     }
@@ -277,12 +279,13 @@ Prueba 1: Gestion de Catalogo (CRUD)
 # Agregar Producto
 curl -i -X POST http://localhost:8000/api/catalogo \
 -H "Content-Type: application/json" \
--d '{"codigo": "PRD-X", "nombre": "Nuevo Producto", "categoria": "Test", "precio": 9.99, "stock_actual": 0}'
+-d '{"codigo": "PRD-X", "nombre": "Nuevo Producto", "categoria": "Test", "ubicacion": "Bodega Principal", "precio": 9.99, "stock_actual": 0}'
 
+# Editar Producto (ID 1)
 # Editar Producto (ID 1)
 curl -i -X PUT http://localhost:8000/api/catalogo \
 -H "Content-Type: application/json" \
--d '{"id": 1, "codigo": "PRD-001", "nombre": "Producto Editado", "categoria": "Redes", "precio": 19.99, "stock_actual": 50}'
+-d '{"id": 1, "codigo": "PRD-001", "nombre": "Producto Editado", "categoria": "Redes", "ubicacion": "Bodega Auxiliar", "precio": 19.99, "stock_actual": 50}'
 
 # Eliminar Producto (ID 2)
 curl -i -X DELETE "http://localhost:8000/api/catalogo?id=2"

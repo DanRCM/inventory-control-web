@@ -174,7 +174,7 @@ class InventarioModel {
                   categoria = :categoria,
                   stock_actual = :stock_actual,
                   precio = :precio,
-                  ubicacion = :ubicacion,
+                  ubicacion = :ubicacion
                   WHERE id = :id";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(":codigo", $data['codigo']);

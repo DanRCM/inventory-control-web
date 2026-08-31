@@ -27,7 +27,7 @@ $data = json_decode(file_get_contents("php://input"), true);
 
 // Enrutador Principal
 switch ($uri) {
-    
+
     // ==========================================
     // RUTAS DE SOFÍA
     // ==========================================
@@ -36,7 +36,7 @@ switch ($uri) {
             $productos = $inventario->getCatalogo();
             Response::send(200, "success", "Catálogo recuperado", $productos);
         } elseif ($method == 'POST') {
-            if(!empty($data['codigo']) && !empty($data['nombre']) && isset($data['precio'])) {
+            if(!empty($data['codigo']) && !empty($data['nombre']) && isset($data['precio']) && !empty($data['ubicacion'])) {
                 try {
                     $id = $inventario->crearProducto($data);
                     Response::send(201, "success", "Producto creado correctamente.", ["id" => $id]);
@@ -44,10 +44,10 @@ switch ($uri) {
                     Response::send(400, "error", $e->getMessage());
                 }
             } else {
-                Response::send(400, "error", "Faltan campos obligatorios (codigo, nombre, precio).");
+                Response::send(400, "error", "Faltan campos obligatorios (codigo, nombre, precio, ubicacion).");
             }
         } elseif ($method == 'PUT') {
-            if(!empty($data['id']) && !empty($data['codigo']) && !empty($data['nombre'])) {
+            if(!empty($data['id']) && !empty($data['codigo']) && !empty($data['nombre']) && !empty($data['ubicacion'])) {
                 try {
                     $inventario->actualizarProducto($data['id'], $data);
                     Response::send(200, "success", "Producto actualizado correctamente.");
@@ -55,7 +55,7 @@ switch ($uri) {
                     Response::send(400, "error", $e->getMessage());
                 }
             } else {
-                Response::send(400, "error", "Faltan datos para actualizar el producto (id, codigo, nombre).");
+                Response::send(400, "error", "Faltan datos para actualizar el producto (id, codigo, nombre, ubicacion).");
             }
         } elseif ($method == 'DELETE') {
             $id = $_GET['id'] ?? $data['id'] ?? null;
