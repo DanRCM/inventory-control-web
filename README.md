@@ -109,7 +109,7 @@ podman-compose up -d
 Asegúrate de estar dentro de la carpeta `backend/public`:
 ```bash
 cd backend/public
-php -S localhost:8000 index.php
+php -S localhost:8000
 ```
 
 ---
@@ -123,25 +123,31 @@ El frontend está desarrollado en **Flutter Web**, utilizando una arquitectura l
 *   Un navegador web (Chrome recomendado).
 
 ### 2. Configuracion e Instalacion
-Navega hacia la carpeta del frontend:
+Navega hacia la carpeta raiz
+
+Crea el Proyecto Flutter (Optimizado para web):
+```bash
+flutter create --platforms web frontend
+```
+
+Navegar hacia la carpeta del frontend:
+
+Entrar a la carpeta frontend para que los siguientes comandos afecten solo al proyecto de Flutter y no al backend en PHP.
 ```bash
 cd frontend
 ```
 
-Instala las dependencias de Dart:
+Instalar las dependencias de arquitectura, (patrón BLoC y el generador build_runner):
 ```bash
-flutter pub get
+flutter pub add flutter_bloc bloc
+flutter pub add --dev build_runner
 ```
 
-Genera los archivos necesarios (Modelos y BLoC):
-```bash
-dart run build_runner build -d
-```
 
 ### 3. Ejecucion del Proyecto
 Para levantar la aplicación en modo desarrollo (Chrome):
 ```bash
-flutter run -d chrome
+flutter run -d web-server
 ```
 
 ---
