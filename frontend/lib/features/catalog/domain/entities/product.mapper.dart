@@ -37,6 +37,11 @@ class ProductMapper extends ClassMapperBase<Product> {
   static const Field<Product, int> _f$quantity = Field('quantity', _$quantity);
   static double _$price(Product v) => v.price;
   static const Field<Product, double> _f$price = Field('price', _$price);
+  static String _$location(Product v) => v.location;
+  static const Field<Product, String> _f$location = Field(
+    'location',
+    _$location,
+  );
 
   @override
   final MappableFields<Product> fields = const {
@@ -46,6 +51,7 @@ class ProductMapper extends ClassMapperBase<Product> {
     #category: _f$category,
     #quantity: _f$quantity,
     #price: _f$price,
+    #location: _f$location,
   };
 
   static Product _instantiate(DecodingData data) {
@@ -56,6 +62,7 @@ class ProductMapper extends ClassMapperBase<Product> {
       category: data.dec(_f$category),
       quantity: data.dec(_f$quantity),
       price: data.dec(_f$price),
+      location: data.dec(_f$location),
     );
   }
 
@@ -123,6 +130,7 @@ abstract class ProductCopyWith<$R, $In extends Product, $Out>
     String? category,
     int? quantity,
     double? price,
+    String? location,
   });
   ProductCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(Then<$Out2, $R2> t);
 }
@@ -143,6 +151,7 @@ class _ProductCopyWithImpl<$R, $Out>
     String? category,
     int? quantity,
     double? price,
+    String? location,
   }) => $apply(
     FieldCopyWithData({
       if (id != null) #id: id,
@@ -151,6 +160,7 @@ class _ProductCopyWithImpl<$R, $Out>
       if (category != null) #category: category,
       if (quantity != null) #quantity: quantity,
       if (price != null) #price: price,
+      if (location != null) #location: location,
     }),
   );
   @override
@@ -161,6 +171,7 @@ class _ProductCopyWithImpl<$R, $Out>
     category: data.get(#category, or: $value.category),
     quantity: data.get(#quantity, or: $value.quantity),
     price: data.get(#price, or: $value.price),
+    location: data.get(#location, or: $value.location),
   );
 
   @override

@@ -151,14 +151,15 @@ class InventarioModel {
     // --- CRUD DE PRODUCTOS ---
 
     public function crearProducto($data) {
-        $query = "INSERT INTO productos (codigo, nombre, categoria, stock_actual, precio)
-                  VALUES (:codigo, :nombre, :categoria, :stock_actual, :precio)";
+        $query = "INSERT INTO productos (codigo, nombre, categoria, stock_actual, precio, ubicacion)
+                  VALUES (:codigo, :nombre, :categoria, :stock_actual, :precio, :ubicacion)";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(":codigo", $data['codigo']);
         $stmt->bindParam(":nombre", $data['nombre']);
         $stmt->bindParam(":categoria", $data['categoria']);
         $stmt->bindParam(":stock_actual", $data['stock_actual']);
         $stmt->bindParam(":precio", $data['precio']);
+        $stmt->bindParam(":ubicacion", $data['ubicacion']);
 
         if ($stmt->execute()) {
             return $this->conn->lastInsertId();
@@ -172,7 +173,8 @@ class InventarioModel {
                   nombre = :nombre,
                   categoria = :categoria,
                   stock_actual = :stock_actual,
-                  precio = :precio
+                  precio = :precio,
+                  ubicacion = :ubicacion,
                   WHERE id = :id";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(":codigo", $data['codigo']);
@@ -180,6 +182,7 @@ class InventarioModel {
         $stmt->bindParam(":categoria", $data['categoria']);
         $stmt->bindParam(":stock_actual", $data['stock_actual']);
         $stmt->bindParam(":precio", $data['precio']);
+        $stmt->bindParam(":ubicacion", $data['ubicacion']);
         $stmt->bindParam(":id", $id);
 
         return $stmt->execute();

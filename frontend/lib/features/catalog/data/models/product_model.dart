@@ -1,4 +1,5 @@
 import 'package:dart_mappable/dart_mappable.dart';
+
 import '../../domain/entities/product.dart';
 
 part 'product_model.mapper.dart';
@@ -6,21 +7,24 @@ part 'product_model.mapper.dart';
 @MappableClass()
 class ProductModel with ProductModelMappable {
   final int id;
-  
+
   @MappableField(key: 'codigo')
   final String code;
-  
+
   @MappableField(key: 'nombre')
   final String name;
-  
+
   @MappableField(key: 'categoria')
   final String category;
-  
+
   @MappableField(key: 'stock_actual')
   final int stock;
-  
+
   @MappableField(key: 'precio')
   final double price;
+
+  @MappableField(key: 'ubicacion')
+  final String location;
 
   ProductModel({
     required this.id,
@@ -29,6 +33,7 @@ class ProductModel with ProductModelMappable {
     required this.category,
     required this.stock,
     required this.price,
+    required this.location,
   });
 
   Product toEntity() {
@@ -39,6 +44,7 @@ class ProductModel with ProductModelMappable {
       category: category,
       quantity: stock,
       price: price,
+      location: location,
     );
   }
 
@@ -50,6 +56,7 @@ class ProductModel with ProductModelMappable {
       category: product.category,
       stock: product.quantity,
       price: product.price,
+      location: product.location,
     );
   }
 }

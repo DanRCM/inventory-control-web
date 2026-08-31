@@ -7,7 +7,8 @@ CREATE TABLE IF NOT EXISTS productos (
     nombre VARCHAR(100) NOT NULL,
     categoria VARCHAR(50),
     stock_actual INT DEFAULT 0,
-    precio DECIMAL(10,2) NOT NULL
+    precio DECIMAL(10,2) NOT NULL,
+    ubicacion VARCHAR(100) NOT NULL,
 );
 
 CREATE TABLE IF NOT EXISTS transacciones (

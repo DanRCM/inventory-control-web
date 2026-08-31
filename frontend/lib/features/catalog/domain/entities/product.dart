@@ -10,6 +10,7 @@ class Product with ProductMappable {
   final String category;
   final int quantity;
   final double price;
+  final String location;
 
   Product({
     required this.id,
@@ -18,5 +19,6 @@ class Product with ProductMappable {
     required this.category,
     required this.quantity,
     required this.price,
+    required this.location,
   });
 }

@@ -21,6 +21,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
   late TextEditingController _categoryController;
   late TextEditingController _quantityController;
   late TextEditingController _priceController;
+  late TextEditingController _locationController;
 
   @override
   void initState() {
@@ -36,6 +37,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
     _priceController = TextEditingController(
       text: widget.product?.price.toString() ?? '0.0',
     );
+    _locationController = TextEditingController(text: widget.product?.location);
   }
 
   @override
@@ -45,6 +47,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
     _categoryController.dispose();
     _quantityController.dispose();
     _priceController.dispose();
+    _locationController.dispose();
     super.dispose();
   }
 
@@ -57,6 +60,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
         category: _categoryController.text,
         quantity: int.parse(_quantityController.text),
         price: double.parse(_priceController.text),
+        location: _locationController.text,
       );
 
       if (widget.product == null) {
@@ -106,6 +110,17 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                 decoration: const InputDecoration(
                   labelText: 'Código del Producto',
                   hintText: 'Ej: PRD-001',
+                  border: OutlineInputBorder(),
+                ),
+                validator: (value) =>
+                    value == null || value.isEmpty ? 'Campo requerido' : null,
+              ),
+              const SizedBox(height: 24),
+              TextFormField(
+                controller: _locationController,
+                decoration: const InputDecoration(
+                  labelText: 'Ubicación',
+                  hintText: 'Ej: Sucursal 1',
                   border: OutlineInputBorder(),
                 ),
                 validator: (value) =>
