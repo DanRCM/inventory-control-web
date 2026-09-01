@@ -60,10 +60,7 @@ class KardexTableHeader extends StatelessWidget {
           Expanded(flex: 3, child: TableHeaderText('FECHA Y HORA')),
           Expanded(flex: 2, child: TableHeaderText('TIPO')),
           Expanded(flex: 2, child: TableHeaderText('USUARIO')),
-          Expanded(
-            flex: 2,
-            child: TableHeaderText('CANT.', textAlign: TextAlign.right),
-          ),
+          Expanded(flex: 2, child: TableHeaderText('CANT.', textAlign: .right)),
         ],
       ),
     );

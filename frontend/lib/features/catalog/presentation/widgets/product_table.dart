@@ -55,6 +55,7 @@ class ProductTableHeader extends StatelessWidget {
           Expanded(flex: 2, child: TableHeaderText('ID PRODUCTO')),
           Expanded(flex: 4, child: TableHeaderText('NOMBRE DEL PRODUCTO')),
           Expanded(flex: 2, child: TableHeaderText('CATEGORÍA')),
+          Expanded(flex: 2, child: TableHeaderText('UBICACIÓN')),
           Expanded(flex: 2, child: TableHeaderText('NIVEL STOCK')),
           Expanded(
             flex: 2,
@@ -125,6 +126,14 @@ class ProductTableRow extends StatelessWidget {
               style: TextStyle(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
+            ),
+          ),
+          Expanded(
+            flex: 2,
+            child: Text(
+              product.location,
+              style: KineticLedgerTheme.dataStyle(),
+              overflow: .fade,
             ),
           ),
           Expanded(
