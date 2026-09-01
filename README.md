@@ -315,3 +315,20 @@ Prueba 4: Historial de Kardex (Alexander)
 curl -i -X GET "http://localhost:8000/api/kardex?producto_id=1"
 ```
 Resultado esperado: Todas las peticiones deben devolver un código HTTP/1.1 200 OK o 201 Created con su respectivo mensaje en formato JSON confirmando la ejecución de la transacción.
+
+## Screenshots de la Interfaz
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Catálogo de Productos
+![Catálogo](screenshots/catalog.png)
+
+### Registro de Transacciones
+![Transacciones](screenshots/transaction.png)
+
+### Historial de Kardex
+![Kardex](screenshots/kardex.png)
+
+### Agregar Producto
+![Agregar Producto](screenshots/addProduct.png)
